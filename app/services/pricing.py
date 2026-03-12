@@ -154,7 +154,7 @@ def get_market_summary(db: Session) -> MarketSummary:
     ).with_entities(
         Ownership.cost_basis
     ).all()
-    total_claimed = sum(row[0] for row in claimed_pot)
+    total_claimed = sum(float(row[0]) for row in claimed_pot)
     # Total pot is approximated as the sum of all auction bids / cost basis paid
     total_pot = total_claimed
 
